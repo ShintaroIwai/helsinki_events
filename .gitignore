@@ -1,0 +1,13 @@
+.venv/
+.idea/
+
+# Byte-compiled / cache / build artifacts - Python generates bytecode files automatically
+# whenever you run or import code
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Keep if using environment variables or secrets like API keys
+.env
+.env.*
+!.env.example

@@ -1,0 +1,22 @@
+# Helsinki events analysis
+
+<p>Using the Helsinki Linked Events API, this project
+performs some data analysis.</p>
+
+## Features
+
+## Used Packages
+- requests
+
+## Project Structure
+```
+src/
+├── fetch_events.py # Fetches data from API and writes it to one JSON file
+├── pyproject.toml  # Project metadata and dependencies
+├── uv.lock         # Locked dependency versions
+├── LICENSE         # Project license
+└── README.md       # Projet documentation
+```
+
+## License
+MIT License

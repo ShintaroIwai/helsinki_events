@@ -8,7 +8,7 @@ url = "https://api.hel.fi/linkedevents/v1/event"
 # in_language - language of the event
 params = {
     "in_language": "en",
-    "start": "2026-12-31",
+    "start": "2026-01-01",
     "end": "2026-12-31"
 }
 
@@ -25,7 +25,7 @@ while url:
     url = data.get("meta", {}).get("next")
     params=None
 
-with open("helsinki_events_test.json", "w", encoding="utf-8") as file:
+with open("helsinki_events.json", "w", encoding="utf-8") as file:
     json.dump(event_list, file, ensure_ascii=False, indent=2)
 
 print(f"Downloaded {len(event_list)} events")

@@ -11,11 +11,12 @@ performs some data analysis.</p>
 ## Project Structure
 ```
 src/
-├── fetch_events.py # Fetches data from API and writes it to one JSON file
-├── pyproject.toml  # Project metadata and dependencies
-├── uv.lock         # Locked dependency versions
-├── LICENSE         # Project license
-└── README.md       # Projet documentation
+├── fetch_events.py    # Fetches data from API and writes it to one JSON file
+├── pyproject.toml     # Project metadata and dependencies
+├── uv.lock            # Locked dependency versions
+├── LICENSE            # Project license
+├── README.md          # Project documentation
+└── PROJECT_CONTEXT.md # Project context
 ```
 
 ## License

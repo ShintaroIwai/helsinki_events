@@ -19,6 +19,8 @@ Check whether cancelled events remain visible in historical results before estim
 
 Keep one row per scheduled occurrence and attach a `series_id` where a series can be identified. A weekly event contributes multiple opportunities to attend and one offering to the diversity of its neighborhood.
 
+The cleaner also records `series_status`. A `confirmed` occurrence has a recurring parent. An `unresolved` occurrence has a direct parent link that does not confirm recurrence, or multiple recurring parents list it. `no_series_evidence` means the input provides no direct parent link or recurring parent listing. Those occurrences are possible standalone events. A listing can also lack series links because the source data is incomplete.
+
 1. **Deduplicate source records.** Repeated snapshots of the same source event ID should contribute one occurrence to the analysis. Keep observed status changes if snapshots are collected.
 2. **Link occurrences into series.** Use explicit series relationships where available. Otherwise, start with organizer, venue, and a normalized title. Normalize case, whitespace, and clear date suffixes. Use a recurring weekday or time as supporting evidence and spot-check proposed groups, especially those with generic titles.
 3. **Choose the unit for each question.** Show both occurrence and distinct series counts on the map. For cancellation risk per scheduled session, use occurrence-level rates. Also compute a rate that gives each series equal weight by averaging its cancellation rate. The difference shows how much frequent series affect the result.

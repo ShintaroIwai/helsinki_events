@@ -1,4 +1,5 @@
 import json
+import re
 import warnings
 from collections import defaultdict
 from contextlib import nullcontext
@@ -9,6 +10,15 @@ import requests
 
 
 LINKED_EVENTS_URL = "https://api.hel.fi/linkedevents/v1"
+PRICE_AMOUNT = r"[0-9]+(?:[.,][0-9]+)?"
+PRICE_AMOUNTS = rf"{PRICE_AMOUNT}(?:\s*[-–/]\s*{PRICE_AMOUNT})*"
+EURO_AMOUNT = re.compile(
+    rf"(?<![\w.,+\-])({PRICE_AMOUNTS})\s*(?:€|(?:eur|euros?|euroa|e)\b)"
+    rf"|(?:€|\beur\s+)\s*({PRICE_AMOUNTS})",
+    re.IGNORECASE,
+)
+BARE_PRICE = re.compile(rf"({PRICE_AMOUNTS})(?:\s*/\s*(?:person|pax|hlö))?", re.IGNORECASE)
+
 SOURCE_COLUMNS = [
     "id",
     "name",
@@ -64,14 +74,36 @@ def _clean_offers(offers):
     return [{"is_free": offer.get("is_free"), "price": offer.get("price")} for offer in offers]
 
 
+def _has_positive_price(price):
+    """Look for a positive amount in a localized price field."""
+    texts = price.values() if isinstance(price, dict) else (price,)
+    for text in texts:
+        if not isinstance(text, str):
+            continue
+        bare = BARE_PRICE.fullmatch(text.strip())
+        amounts = [bare[1]] if bare else [
+            before or after for before, after in EURO_AMOUNT.findall(text)
+        ]
+        if any(digit in amount for amount in amounts for digit in "123456789"):
+            return True
+    return False
+
+
 def _price_type(offers):
-    """Summarize an event's offer flags as free, paid, mixed, or unknown."""
-    flags = {offer["is_free"] for offer in offers}
-    if flags == {True}:
+    """Summarize an event's offers as free, paid, mixed, or unknown."""
+    types = set()
+    for offer in offers:
+        if offer["is_free"] is True:
+            types.add("free")
+        elif offer["is_free"] is False and _has_positive_price(offer["price"]):
+            types.add("paid")
+        else:
+            types.add("unknown")
+    if types == {"free"}:
         return "free"
-    if flags == {False}:
+    if types == {"paid"}:
         return "paid"
-    if True in flags and False in flags:
+    if {"free", "paid"} <= types:
         return "mixed"
     return "unknown"
 
@@ -186,6 +218,10 @@ def clean_events(raw_events: list[dict], *, enrich: bool = False) -> pd.DataFram
     end. Keep occurrences with missing analysis fields so each analysis can
     select the rows it needs.
 
+    Exclude recurring parents. Keep umbrella listings with a start time and
+    no child links in either direction. The super_event_type field identifies
+    retained umbrella listings when checking coverage.
+
     The series_status field explains how each occurrence was classified.
 
     - confirmed means either the direct parent is marked recurring or, when
@@ -216,7 +252,14 @@ def clean_events(raw_events: list[dict], *, enrich: bool = False) -> pd.DataFram
 
     events["super_event_id"] = events["super_event"].map(_reference_id)
     # Keep parent records available for matching while returning occurrence rows.
-    occurrences = events.loc[~events["super_event_type"].isin(["recurring", "umbrella"])].copy()
+    has_children = events["sub_events"].map(_reference_ids).map(bool) | events["id"].isin(
+        events["super_event_id"].dropna()
+    )
+    umbrella_container = events["super_event_type"].eq("umbrella") & (
+        has_children | events["start_time"].isna()
+    )
+    parent_rows = events["super_event_type"].eq("recurring") | umbrella_container
+    occurrences = events.loc[~parent_rows].copy()
     for column in ("start_time", "end_time"):
         timestamps = pd.to_datetime(occurrences[column], format="ISO8601", utc=True)
         occurrences[column] = timestamps.dt.tz_convert("Europe/Helsinki")

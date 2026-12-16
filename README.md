@@ -5,6 +5,12 @@ performs some data analysis.</p>
 
 ## Features
 
+## Helsinki subdistrict boundaries
+
+For the hotspot analysis, save the City of Helsinki's subdistrict boundary file as
+`helsinki_osa_alueet.geojson` in the repository root.
+[Download the Helsinki subdistrict boundaries (GeoJSON)](https://kartta.hel.fi/ws/geoserver/avoindata/wfs?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAME=avoindata%3ASeutukartta_aluejako_helsinki_osaalue&OUTPUTFORMAT=json&SRSNAME=EPSG%3A4326)
+
 ## Used Packages
 - pandas
 - requests

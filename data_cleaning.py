@@ -18,6 +18,7 @@ EURO_AMOUNT = re.compile(
     re.IGNORECASE,
 )
 BARE_PRICE = re.compile(rf"({PRICE_AMOUNTS})(?:\s*/\s*(?:person|pax|hlö))?", re.IGNORECASE)
+PRICE_URL = re.compile(r"""(?<![\w/])(?:(?:https?:)?//|www\.)[^\s<>"']+""", re.IGNORECASE)
 
 SOURCE_COLUMNS = [
     "id",
@@ -75,11 +76,12 @@ def _clean_offers(offers):
 
 
 def _has_positive_price(price):
-    """Look for a positive amount in a localized price field."""
+    """Look for a positive amount outside links in a localized price field."""
     texts = price.values() if isinstance(price, dict) else (price,)
     for text in texts:
         if not isinstance(text, str):
             continue
+        text = PRICE_URL.sub(" ", text)
         bare = BARE_PRICE.fullmatch(text.strip())
         amounts = [bare[1]] if bare else [
             before or after for before, after in EURO_AMOUNT.findall(text)

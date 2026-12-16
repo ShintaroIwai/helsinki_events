@@ -31,4 +31,4 @@ The cleaner also records `series_status`. A `confirmed` occurrence has a recurri
 
 Audit venue locations, price coverage, event status coverage, and any series relationships in the source records. Build the neighborhood counts and check whether the status data supports cancellation comparisons. Revisit venue recommendations after identifying a source of attendance and venue capacity data.
 
-The cleaner uses an explicit free flag as evidence of free admission. A false flag plus a recognizable positive amount in the price field is evidence of a paid offer. Blank, zero-only, or link-only prices with a false flag leave the offer price unknown. The cleaner preserves the source price text for review.
+The cleaner uses an explicit free flag as evidence of free admission. A false flag plus a recognizable positive amount outside any URL in the price field is evidence of a paid offer. The offer counts as paid even if its price text mentions free admission for some groups. Blank, zero-only, or link-only prices with a false flag leave the offer price unknown. The cleaner preserves the source price text for review.

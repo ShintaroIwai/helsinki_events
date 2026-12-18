@@ -1,6 +1,8 @@
 import pandas as pd
 import geopandas as gpd
 import numpy as np
+from sklearn.cluster import DBSCAN
+import matplotlib.pyplot as plt
 
 # read the pickle file
 events = pd.read_pickle("helsinki_events_cleaned.pkl")
@@ -42,4 +44,16 @@ reprojected_coordinates = venue_gdf.to_crs(crs="EPSG:3067")
 
 # print(reprojected_coordinates.columns.to_list())
 
+# visualization of venues
+ax = reprojected_coordinates.plot(figsize=(8, 8), markersize=4)
+ax.set_axis_off()
+plt.show()
+
+
 X = np.column_stack((reprojected_coordinates.geometry.x, reprojected_coordinates.geometry.y))
+
+
+# venue concentration
+venue_concentration = DBSCAN(eps=1000, min_samples=5).fit_predict(X)
+
+print(venue_concentration)

@@ -33,22 +33,3 @@ def prepare_geography(events, raw_neighborhoods, remove_venue_duplicates=True):
         neighborhoods,
     )
 
-
-def plot_venue_concentration(venues):
-    """Plot each venue as an equally sized point."""
-    ax = venues.plot(figsize=(8, 8), markersize=4)
-    ax.set_axis_off()
-    return ax
-
-
-def main():
-    events = pd.read_pickle("helsinki_events_cleaned.pkl")
-    raw_neighborhoods = gpd.read_file("helsinki_osa_alueet.geojson")
-    venues, neighborhoods = prepare_geography(events, raw_neighborhoods)
-    print(venues.columns.to_list())
-    # plot_venue_concentration(venues)
-    # plt.show()
-
-
-if __name__ == "__main__":
-    main()

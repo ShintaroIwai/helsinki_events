@@ -27,28 +27,11 @@ def plot_venue_concentration(venues):
     return ax
 
 
-def main():
-    events = pd.read_pickle("helsinki_events_cleaned.pkl")
-    raw_neighborhoods = gpd.read_file("helsinki_osa_alueet.geojson")
-    venues, neighborhoods = prepare_geography(events, raw_neighborhoods)
-    X = np.column_stack([venues.geometry.x, venues.geometry.y])
-
-    # test different min_sample values
-    # plot_k_distances(X, min_samples=4)
-    # plt.show()
-
-    db = DBSCAN(eps=500, min_samples=11).fit(X)
-    venue_concentration = db.labels_
-    venues["cluster"] = venue_concentration
-    print(venues["cluster"].value_counts())
-
-    core = np.zeros(len(venue_concentration), dtype=bool)
-    core[db.core_sample_indices_] = True
-    noise = venue_concentration == -1
-    cluster_ids = np.unique(venue_concentration[~noise])
-    if 2 <= len(cluster_ids) < np.count_nonzero(~noise):
-        score = silhouette_score(X[~noise], venue_concentration[~noise])
-        print(f"Silhouette excluding noise: {score:.3f}")
+def plot_venue_clusters(venues, neighborhoods, X, core):
+    """Draw the cluster map and return its axes."""
+    labels = venues["cluster"].to_numpy()
+    noise = labels == -1
+    cluster_ids = np.unique(labels[~noise])
 
     fig, ax = plt.subplots(figsize=(9, 9))
     neighborhoods.boundary.plot(ax=ax, color="lightgray", linewidth=0.5)
@@ -61,7 +44,7 @@ def main():
 
     colors = plt.get_cmap("tab20", max(1, len(cluster_ids)))
     for index, cluster_id in enumerate(cluster_ids):
-        members = venue_concentration == cluster_id
+        members = labels == cluster_id
         core_points = X[members & core]
         border_points = X[members & ~core]
         color = colors(index)
@@ -101,7 +84,34 @@ def main():
     ax.set_aspect("equal")
     ax.set_axis_off()
     ax.legend(loc="upper right")
+    return ax
+
+
+def main():
+    events = pd.read_pickle("helsinki_events_cleaned.pkl")
+    raw_neighborhoods = gpd.read_file("helsinki_osa_alueet.geojson")
+    venues, neighborhoods = prepare_geography(events, raw_neighborhoods)
+    X = np.column_stack([venues.geometry.x, venues.geometry.y])
+
+    # test different min_sample values
+    # plot_k_distances(X, min_samples=4)
+    # plt.show()
+
+    db = DBSCAN(eps=500, min_samples=11).fit(X)
+    venues["cluster"] = db.labels_
+    print(venues["cluster"].value_counts())
+
+    clustered = db.labels_ != -1
+    clustered_labels = db.labels_[clustered]
+    if 2 <= len(np.unique(clustered_labels)) < len(clustered_labels):
+        score = silhouette_score(X[clustered], clustered_labels)
+        print(f"Silhouette excluding noise: {score:.3f}")
+
+    core = np.zeros(len(db.labels_), dtype=bool)
+    core[db.core_sample_indices_] = True
+    plot_venue_clusters(venues, neighborhoods, X, core)
     plt.show()
+
 
 if __name__ == "__main__":
     main()

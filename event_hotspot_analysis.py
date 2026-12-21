@@ -7,7 +7,8 @@ from sklearn.neighbors import NearestNeighbors
 import numpy as np
 from sklearn.metrics import silhouette_score
 from venue_hotspot_analysis import (plot_k_distances,
-                                    plot_venue_concentration as plot_event_concentration)
+                                    plot_venue_concentration as plot_event_concentration,
+                                    plot_venue_clusters as plot_event_clusters)
 
 def main():
     raw_events = pd.read_pickle("helsinki_events_cleaned.pkl")
@@ -33,6 +34,14 @@ def main():
     if 2 <= len(np.unique(clustered_labels)) < len(clustered_labels):
         score = silhouette_score(X[clustered], clustered_labels)
         print(f"Silhouette excluding noise: {score:.3f}")
+
+    core = np.zeros(len(db.labels_), dtype=bool)
+    core[db.core_sample_indices_] = True
+    ax = plot_event_clusters(events, neighborhoods, X, core, False)
+    ax.figure.set_size_inches(12, 9)
+    ax.legend(loc="upper left", bbox_to_anchor=(1.02, 1), ncols=2)
+    ax.figure.tight_layout()
+    plt.show()
 
 if __name__ == "__main__":
     main()

@@ -27,7 +27,7 @@ def plot_venue_concentration(venues):
     return ax
 
 
-def plot_venue_clusters(venues, neighborhoods, X, core):
+def plot_venue_clusters(venues, neighborhoods, X, core, venue_area_labels=False):
     """Draw the cluster map and return its axes."""
     labels = venues["cluster"].to_numpy()
     noise = labels == -1
@@ -58,27 +58,28 @@ def plot_venue_clusters(venues, neighborhoods, X, core):
             color=color, marker="x", s=24,
         )
 
-    # Anchor area labels to clustered venues in the named subdistricts.
-    area_labels = [
-        ("City centre", ("Kamppi", "Kluuvi"), (100, 0)),
-        ("Kallio–Vallila–Kalasatama", ("Linjat", "Vallila", "Kalasatama"), (150, 28)),
-        ("Ruoholahti–Jätkäsaari", ("Ruoholahti", "Jätkäsaari"), (-42, -30)),
-        ("Suomenlinna", ("Suomenlinna",), (45, -18)),
-    ]
-    for label, subdistricts, offset in area_labels:
-        area = ~noise & venues["neighborhood"].isin(subdistricts).to_numpy()
-        if area.any():
-            ax.annotate(
-                label,
-                xy=X[area].mean(axis=0),
-                xytext=offset,
-                textcoords="offset points",
-                ha="right" if offset[0] < 0 else "left",
-                va="center",
-                fontsize=9,
-                bbox={"facecolor": "white", "edgecolor": "none", "pad": 2},
-                arrowprops={"arrowstyle": "-", "color": "0.35", "linewidth": 0.8},
-            )
+    if venue_area_labels:
+        # Anchor area labels to clustered venues in the named subdistricts.
+        area_labels = [
+            ("City centre", ("Kamppi", "Kluuvi"), (100, 0)),
+            ("Kallio–Vallila–Kalasatama", ("Linjat", "Vallila", "Kalasatama"), (150, 28)),
+            ("Ruoholahti–Jätkäsaari", ("Ruoholahti", "Jätkäsaari"), (-42, -30)),
+            ("Suomenlinna", ("Suomenlinna",), (45, -18)),
+        ]
+        for label, subdistricts, offset in area_labels:
+            area = ~noise & venues["neighborhood"].isin(subdistricts).to_numpy()
+            if area.any():
+                ax.annotate(
+                    label,
+                    xy=X[area].mean(axis=0),
+                    xytext=offset,
+                    textcoords="offset points",
+                    ha="right" if offset[0] < 0 else "left",
+                    va="center",
+                    fontsize=9,
+                    bbox={"facecolor": "white", "edgecolor": "none", "pad": 2},
+                    arrowprops={"arrowstyle": "-", "color": "0.35", "linewidth": 0.8},
+                )
 
     ax.set_title(f"Helsinki venue clusters · {len(cluster_ids)} clusters")
     ax.set_aspect("equal")
@@ -110,7 +111,7 @@ def main():
 
     core = np.zeros(len(db.labels_), dtype=bool)
     core[db.core_sample_indices_] = True
-    plot_venue_clusters(venues, neighborhoods, X, core)
+    plot_venue_clusters(venues, neighborhoods, X, core, True)
     plt.show()
 
 

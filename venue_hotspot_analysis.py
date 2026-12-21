@@ -91,6 +91,7 @@ def main():
     events = pd.read_pickle("helsinki_events_cleaned.pkl")
     raw_neighborhoods = gpd.read_file("helsinki_osa_alueet.geojson")
     venues, neighborhoods = prepare_geography(events, raw_neighborhoods)
+    print(venues["venue_name"].count())
     X = np.column_stack([venues.geometry.x, venues.geometry.y])
 
     # test different min_sample values

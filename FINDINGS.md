@@ -23,7 +23,8 @@ at Community House Lassila.
 ## Results
 
 The epsilon for DBSCAN was chosen through looking at the k-distance graph, identifying a few potential
-epsilon values, and testing them with different min_sample values. The epsilon and min_samples in the
+epsilon values, and testing them with different min_sample values. In addition, the silhouette score
+was used to compare model performance when using different parameters. The epsilon and min_samples in the
 event session cluster analysis is lower and higher respectively to account for many event sessions
 happening at the same venue (0 distance between multiple event sessions). For some highly-used venues,
 one venue forms a cluster in the event session cluster analysis.

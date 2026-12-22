@@ -109,11 +109,14 @@ def main():
         score = silhouette_score(X[clustered], clustered_labels)
         print(f"Silhouette excluding noise: {score:.3f}")
 
+    # by neighborhood
+    print(venues.groupby("neighborhood").size().sort_values(ascending=False).head(10))
+
     core = np.zeros(len(db.labels_), dtype=bool)
     core[db.core_sample_indices_] = True
     plot_venue_clusters(venues, neighborhoods, X, core, True)
+    plt.savefig("venue-hotspots.png", bbox_inches="tight")
     plt.show()
-
 
 if __name__ == "__main__":
     main()

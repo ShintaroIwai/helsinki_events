@@ -9,7 +9,7 @@ MAP_CRS = "EPSG:3067"
 def prepare_geography(events, raw_neighborhoods, remove_venue_duplicates=True):
     """Return projected venue points with neighborhood assignments and boundaries."""
     venue_columns = ["venue_id", "venue_name", "venue_latitude", "venue_longitude"]
-    venue_rows = events[venue_columns].dropna()
+    venue_rows = events.loc[events["venue_id"] != "helsinki:internet", venue_columns].dropna()
 
     if remove_venue_duplicates:
         venue_rows = venue_rows.drop_duplicates(subset="venue_id")
@@ -32,4 +32,3 @@ def prepare_geography(events, raw_neighborhoods, remove_venue_duplicates=True):
         venues[[*venue_columns, "geometry", "neighborhood_id", "neighborhood"]],
         neighborhoods,
     )
-

@@ -1,9 +1,9 @@
 ## Summary
 
-The event data included here are a snapshot requested for the year 2026 from the Helsinki Linked Events API.
-In terms of distinct venues, the Kamppi district has the most venues that host English-language
-events with 30 venues. In terms of event sessions, Itäkeskus had the highest number of event sessions
-with 531 sessions.
+The analysis uses a Helsinki Linked Events snapshot requested for 2026. The counts
+cover English-language listings associated with physical venues, including
+listings marked as cancelled. Kamppi has the most distinct venues (30), and
+Itäkeskus has the most session listings (531).
 
 In terms of venue hotspots, DBSCAN identified four primary clusters with the chosen parameters
 (with Kamppi being grouped in the "city centre" group). Two of the four clusters covered
@@ -11,14 +11,11 @@ a large area geographically (city centre and the Kallio- Vallila-Kalasatama clus
 indicating a continuous spread of event venues that host English-language
 events in those areas.
 
-The event session hotspots show similar trends, with many clusters located where the four venue hotspots
-are. However, a handful of clusters that are outside central Helsinki (Malmi, Itäkeskus etc.). This shows
-that while there might not be many venues outside of central Helsinki that host English-language events,
-some neighborhoods in northern and eastern Helsinki have a specific venue/a few specific venues that act
-as a hub for English-language events. For instance, 531 English-language events happened in Itäkeskus,
-475 of which were hosted at Itäkeskus Library. Similarly, 158 of 161 English-language events in Myllypuro
-were in one venue, the Myllypuro Library. Likewise, 139 out of 145 English-language events in Lassila was
-at Community House Lassila.
+Many session clusters overlap the four venue hotspots. Others appear outside
+central Helsinki, including in Malmi and Itäkeskus. In several northern and
+eastern subdistricts, one venue accounts for most of the listings. Itäkeskus
+Library accounts for 475 of 531 listings in Itäkeskus, Myllypuro Library for
+158 of 161 in Myllypuro, and Community House Lassila for 139 of 145 in Lassila.
 
 ## Results
 
@@ -36,11 +33,11 @@ Venue hotspot clusters (eps=500m, min_samples=11)
 Event hotspot clusters (eps=200m, min_samples=26)
 ![Map of clusters of English-language events in Helsinki, one point per event instance](event-hotspots.png)
 
-### Subdistrict analysis - Top 10 districts with English-event-hosting venues
+### Top 10 subdistricts by venues with English-language listings
 | Neighborhood    | Number of venues |
 |-----------------|-----------------:|
 | Kamppi          |               30 |
-| Kluuvi          |               24 |
+| Kluuvi          |               23 |
 | Suomenlinna     |               14 |
 | Kruununhaka     |               12 |
 | Kalasatama      |               11 |
@@ -50,11 +47,11 @@ Event hotspot clusters (eps=200m, min_samples=26)
 | Ullanlinna      |                9 |
 | Kaartinkaupunki |                9 |
 
-### Subdistrict analysis - Top 20 districts with English-language events
-| Neighborhood   | Event session count |
+### Top 20 subdistricts by English-language session listings
+| Neighborhood   | Session listings |
 |----------------|--------------------:|
 | Itäkeskus      |                 531 |
-| Kluuvi         |                 468 |
+| Kluuvi         |                 406 |
 | Kamppi         |                 394 |
 | Suomenlinna    |                 265 |
 | Kontula        |                 196 |
@@ -74,8 +71,8 @@ Event hotspot clusters (eps=200m, min_samples=26)
 | Käpylä |                  66 |
 | Taka-Töölö |                  56 |
 
-### Top 20 venues with the most English-language event sessions hosted
-| Venue name                    | Event session count |
+### Top 20 venues by English-language session listings
+| Venue name                    | Session listings |
 |-------------------------------| ---: |
 | Itäkeskus Library             | 475 |
 | Helsinki Central Library Oodi | 294 |
@@ -94,14 +91,13 @@ Event hotspot clusters (eps=200m, min_samples=26)
 | Community house Kontula | 65 |
 | Playground Kimmo | 64 |
 | Playground Linja | 62 |
-| Internet | 62 |
 | NoName Theatre | 57 |
 | Eurohostel | 54 |
+| Studio & Bar Helsinki | 50 |
 
 ## Limitations/Notes
 
-- There were 7 venues (accounting for 9 events) that were missing coordinates. They were dropped for this analysis.
-- 17 venues (accounting for 260 events) did not have a subdistrict match. They were excluded from the subdistrict rankings.
-They are, however, present in the DBSCAN clusters.
-- Even if an event is regularly occurring event, each session is counted as a separate event, thus
-giving more weight to a regular series of a single event series over standalone events.
+- The maps and rankings exclude 62 listings assigned to the `helsinki:internet` location and 9 listings with missing venue details.
+- The session map includes 4,241 listings. Of those, 35 were marked as cancelled and 9 had Helsinki-local start dates before 2026.
+- The subdistrict rankings omit 17 mapped venues and 260 mapped sessions without a subdistrict match. Across those 260 sessions, DBSCAN assigned 189 to clusters and labeled 71 as noise. All 17 unmatched venues were noise in the venue analysis.
+- Recurring events contribute one listing per session. A series with many sessions can have more influence on the map than a standalone event.

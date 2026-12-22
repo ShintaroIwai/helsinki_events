@@ -24,7 +24,9 @@ calendar year. The hotspot scripts use the cleaned snapshot as provided.
 For any finding stated as a count of **2026 starts**, check the start year in
 `Europe/Helsinki`. The API results can include listings with earlier starts.
 
-Listings missing a venue ID, name, or coordinates are left off the maps.
+The snapshot counts include listings marked as cancelled. The maps and rankings
+exclude the `helsinki:internet` location and listings missing a venue ID, name,
+or coordinates.
 Some listings can be mapped but have coordinates that fall within none of the
 subdistrict boundaries. These listings can still contribute to a DBSCAN cluster
 and are omitted from the subdistrict rankings. Report the two counts separately

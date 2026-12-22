@@ -35,9 +35,9 @@ last two commands directly.
   include points outside DBSCAN clusters if they match a subdistrict.
 
 The API request targets 2026. The current hotspot scripts use the cleaned
-snapshot without a separate start-date filter. Rows without the required venue
-details are omitted, and points without a subdistrict match are omitted from
-the rankings.
+snapshot without a separate start-date or status filter. The maps and rankings
+omit the `helsinki:internet` location and rows without the required venue
+details. The rankings also omit points without a subdistrict match.
 
 See [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) for the scope, counting rules,
 and data limitations.

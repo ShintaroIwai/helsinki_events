@@ -50,6 +50,8 @@ are specific to the 500 m setting among the three radii tested.
 Event hotspot clusters (eps=200m, min_samples=26)
 ![Map of clusters of English-language events in Helsinki, one point per event instance](event-hotspots.png)
 
+Of the 4,241 mapped listings, 35 were marked cancelled and 9 started before 2026 in Helsinki local time. The subdistrict rankings exclude 260 mapped listings with no subdistrict match.
+
 #### Session cluster sensitivity to radius
 
 DBSCAN was rerun on the same 4,241 mapped session listings at three radii, with

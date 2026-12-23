@@ -63,7 +63,9 @@ DBSCAN was rerun on the same 4,241 mapped session listings at three radii, with
 
 The cluster count stayed between 36 and 37 across the tested radii. From
 200 m to 240 m, the count stayed at 37 while 116 more sessions were assigned
-to clusters overall.
+to clusters overall. Two clusters with 565 and 79 sessions at 200 m merged
+at 240 m. A separate cluster formed entirely from sessions labeled noise
+at 200 m.
 
 ### Top 10 subdistricts by venues with English-language listings
 | Neighborhood    | Number of venues |
@@ -133,3 +135,24 @@ to clusters overall.
 - The session map includes 4,241 listings. Of those, 35 were marked as cancelled and 9 had Helsinki-local start dates before 2026.
 - The subdistrict rankings omit 17 mapped venues and 260 mapped sessions without a subdistrict match. Across those 260 sessions, DBSCAN assigned 189 to clusters and labeled 71 as noise. All 17 unmatched venues were noise in the venue analysis.
 - Recurring events contribute one listing per session. A series with many sessions can have more influence on the map than a standalone event.
+
+## Snapshot provenance
+
+The [fetch script](fetch_events.py) requests Linked Events with
+`in_language=en`, `start=2026-01-01`, and `end=2026-12-31`.
+The local raw snapshot has 4,667 records, and the enriched snapshot used
+for the maps has 4,312 occurrence rows. The
+[Helsinki subdistrict boundaries](README.md#run-the-analysis) contain 148
+features.
+
+The raw snapshot, enriched snapshot, and boundary file were last modified
+locally on December 11, 16, and 16, 2026, respectively. These dates come from
+file metadata. Exact API request times are unknown.
+
+SHA-256 checksums for the local inputs
+
+```text
+04cd4636dd60c393dc8964a04de664186750153769eb34a289b1c03a60db2046  helsinki_events.json
+4d9bce0e3c18499bbfd8b60330a952d7194fa91a07bd45b44216b5672d366967  helsinki_events_cleaned.pkl
+b545ef245b2784c2432e6cc7700a7e0811d99dead29e2f2d447b192fd8255377  helsinki_osa_alueet.geojson
+```

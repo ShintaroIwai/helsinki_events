@@ -30,8 +30,40 @@ one venue forms a cluster in the event session cluster analysis.
 Venue hotspot clusters (eps=500m, min_samples=11)
 ![Map of clusters of venues that host English-language events, one point per venue](venue-hotspots.png)
 
+#### Venue cluster sensitivity to radius
+
+DBSCAN was rerun on the same 315 venues at three radii, with
+`min_samples=11` held fixed.
+
+| Radius (m) | Clusters | Venues in clusters | Venues labeled noise |
+|-----------:|---------:|-------------------:|---------------------:|
+| 400        |        2 |                116 |                  199 |
+| 500        |        4 |                172 |                  143 |
+| 600        |        3 |                186 |                  129 |
+
+More venues joined clusters as the radius increased, while the cluster count
+rose from two to four and then fell to three. The four clusters shown above
+are specific to the 500 m setting among the three radii tested.
+
+#### Session clusters
+
 Event hotspot clusters (eps=200m, min_samples=26)
 ![Map of clusters of English-language events in Helsinki, one point per event instance](event-hotspots.png)
+
+#### Session cluster sensitivity to radius
+
+DBSCAN was rerun on the same 4,241 mapped session listings at three radii, with
+`min_samples=26` held fixed.
+
+| Radius (m) | Clusters | Sessions in clusters | Sessions labeled noise |
+|-----------:|---------:|---------------------:|-----------------------:|
+| 160        |       36 |                3,352 |                    889 |
+| 200        |       37 |                3,558 |                    683 |
+| 240        |       37 |                3,674 |                    567 |
+
+The cluster count stayed between 36 and 37 across the tested radii. From
+200 m to 240 m, the count stayed at 37 while 116 more sessions were assigned
+to clusters overall.
 
 ### Top 10 subdistricts by venues with English-language listings
 | Neighborhood    | Number of venues |

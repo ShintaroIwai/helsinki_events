@@ -15,3 +15,5 @@ __pycache__/
 # extra files
 helsinki_events_test.json
 helsinki_events.json
+helsinki_events_cleaned.pkl
+helsinki_osa_alueet.geojson
